@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport de Stage | JLM Transport</title>
+    
+    <link rel="stylesheet" href="css/veille.css">
+    
+    <style>
+        /* Boîtes stylisées pour comparer les maquettes (wireframes) et le site réel. */
+        .wireframe-box { border: 2px dashed var(--neon-cyan); padding: 10px; background: rgba(0, 243, 255, 0.05); border-radius: 10px; }
+        .real-site-box { border: 2px solid var(--neon-purple); padding: 10px; background: rgba(189, 0, 255, 0.05); border-radius: 10px; }
+        .comparison-arrow { font-size: 2rem; color: white; display: flex; align-items: center; justify-content: center; }
+        
+        /* Animation de zoom au survol des images pour mieux voir les détails */
+        .img-zoom { transition: transform 0.3s; width: 100%; border-radius: 5px; display: block; }
+        .img-zoom:hover { transform: scale(1.5); z-index: 100; position: relative; border: 1px solid white; box-shadow: 0 0 20px black; }
+        .card.source-card { height: 100%; display: flex; flex-direction: column; justify-content: flex-start; }
+
+        /* Boutons d'action sur la page de garde avec effet néon */
+        .btn-link {
+            display: inline-block; margin: 15px 10px; padding: 12px 35px;
+            border: 2px solid var(--neon-cyan); color: var(--neon-cyan);
+            text-decoration: none; font-family: var(--font-head); font-weight: 700;
+            font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;
+            transition: 0.3s ease; background: rgba(0, 243, 255, 0.05); border-radius: 4px; position: relative; z-index: 10;
+        }
+        .btn-link:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 25px var(--neon-cyan); transform: translateY(-3px); }
+        .btn-link i { margin-right: 10px; }
+
+        /* --- CORRECTION DU MENU DÉROULANT (DROPDOWN) --- */
+        /* Zone cliquable principale (un peu de padding pour aider à viser) */
+        .nav-stages-dropdown { position: relative; margin-bottom: 20px; cursor: pointer; padding: 10px; }
+        .nav-stages-icon { color: white; font-size: 1.4rem; transition: 0.3s; }
+        .nav-stages-dropdown:hover .nav-stages-icon { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+        
+        /* La boîte du menu (cachée de base, placée un peu plus près) */
+        .dropdown-content {
+            display: none; position: absolute; left: 45px; top: -10px;
+            background: rgba(10, 10, 15, 0.95); border: 1px solid var(--neon-cyan);
+            padding: 15px; border-radius: 8px; flex-direction: column; gap: 15px; min-width: 180px; box-shadow: 0 0 15px rgba(0,243,255,0.2);
+        }
+
+        /* Le fameux pont invisible pour éviter que le menu se ferme en route ! */
+        .dropdown-content::after {
+            content: ''; position: absolute; top: 0; left: -30px; width: 30px; height: 100%;
+        }
+
+        /* Affichage de la boîte au survol */
+        .nav-stages-dropdown:hover .dropdown-content { display: flex; z-index: 200; }
+        /* Style des liens à l'intérieur */
+        .dropdown-content a { color: #ddd; font-size: 0.9rem; text-align: left; text-decoration: none; font-family: var(--font-head); }
+        .dropdown-content a:hover { color: var(--neon-cyan); transform: translateX(5px); }
+    </style>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+    <div class="scanlines"></div>
+
+    <nav class="side-nav">
+        <a href="index.html" class="nav-home-btn" title="Retour Accueil"><i class="fas fa-home"></i></a>
+        
+        <div class="nav-stages-dropdown" title="Mes Stages">
+            <i class="fas fa-briefcase nav-stages-icon"></i>
+            <div class="dropdown-content">
+                <a href="stages.html"><i class="fas fa-truck-moving"></i> Stage 1ère Année</a>
+                <a href="stage2.html"><i class="fas fa-school"></i> Stage 2ème Année</a>
+            </div>
+        </div>
+
+        <div class="nav-separator"></div>
+        
+        <ul>
+            <li><a href="#cover" class="active" data-text="00. Cover">00</a></li>
+            <li><a href="#contexte" data-text="01. Contexte">01</a></li>
+            <li><a href="#recherche" data-text="02. Recherche">02</a></li>
+            <li><a href="#entreprise" data-text="03. Entreprise">03</a></li>
+            <li><a href="#env-travail" data-text="04. Environnement">04</a></li>
+            <li><a href="#materiel" data-text="05. Matériel">05</a></li>
+            <li><a href="#langages" data-text="06. Langages">06</a></li>
+            <li><a href="#logiciels" data-text="07. Logiciels">07</a></li>
+            <li><a href="#conception" data-text="08. Conception">08</a></li>
+            <li><a href="#wireframes" data-text="09. Wireframes">09</a></li>
+            <li><a href="#fonctionnalites" data-text="10. Fonctionnalités">10</a></li>
+            <li><a href="#finalisation" data-text="11. Finalisation">11</a></li>
+            <li><a href="#bilan" data-text="12. Bilan">12</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        
+        <section id="cover" class="section full-screen">
+            <div class="cover-content reveal">
+                <p class="subtitle-top">RAPPORT DE STAGE • BTS SIO 1ère ANNÉE</p>
+                <h1 class="mega-title">JLM <span class="hollow">TRANSPORT</span></h1>
+                <div class="separator-line"></div>
+                
+                <div>
+                    <a href="doc/rapport2.pdf" target="_blank" class="btn-link">
+                        <i class="fas fa-file-pdf"></i> Voir le Rapport
+                    </a>
+                    <a href="https://cheerful-selkie-f2b745.netlify.app/#contact" target="_blank" class="btn-link" style="border-color: var(--neon-purple); color: var(--neon-purple);">
+                        <i class="fas fa-globe"></i> Visiter le site
+                    </a>
+                </div>
+
+                <div class="cover-footer" style="margin-top: 30px;">
+                    <span>DÉVELOPPEMENT WEB</span>
+                    <span>2024 - 2025</span>
+                    <span><i class="fas fa-truck-moving"></i> DIGITALISATION</span>
+                </div>
+                <a href="#contexte" class="scroll-down"><i class="fas fa-chevron-down"></i></a>
+            </div>
+        </section>
+
+        <section id="contexte" class="section">
+            <div class="glass-container reveal">
+                <span class="jap-deco">序章</span>
+                <h2 class="section-title-small">01. CONTEXTE DE LA MISSION</h2>
+                <div class="split-layout">
+                    <div class="text-col">
+                        <p class="text-justified" style="color: #ddd; font-size: 1.1rem;">
+                            J'ai intégré l'entreprise <strong>JLM Transport</strong> en tant que stagiaire développeur pour une durée de 5 semaines. Cette première expérience professionnelle a été l'occasion de confronter mes connaissances académiques à la réalité du terrain.
+                        </p>
+                        <p class="text-justified" style="color: #ddd; font-size: 1.1rem; margin-top: 20px;">
+                            <strong style="color:var(--neon-cyan)">Mon objectif :</strong> Créer de toutes pièces la présence numérique de l'entreprise. En partant d'une page blanche, j'ai dû concevoir, designer et développer un site vitrine complet pour permettre à JLM Transport d'être visible par ses futurs clients.
+                        </p>
+                    </div>
+                    <div class="img-col">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=600&auto=format&fit=crop" alt="Bureau Dév" style="border-radius:10px; opacity:0.8;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recherche" class="section">
+            <h2 class="section-title">02. RECHERCHE DE STAGE <span class="japanese">探求</span></h2>
+            <div class="glass-container reveal">
+                <div class="split-layout">
+                    <div class="text-col">
+                        <h3 class="highlight-title">RÉSEAU PERSONNEL</h3>
+                        <p class="text-justified" style="color: #ddd; font-size: 1.1rem;">
+                            La recherche d'un premier stage en BTS est souvent complexe. J'ai su saisir une <strong>opportunité via mon réseau personnel</strong>.
+                        </p>
+                        <p class="text-justified" style="color: #ddd; font-size: 1.1rem; margin-top: 20px;">
+                            C'est par l'intermédiaire d'une connaissance proche que j'ai été mis en relation avec la direction de <strong>JLM Transport</strong>. Cette recommandation m'a permis d'obtenir un entretien rapidement et de démontrer ma motivation.
+                        </p>
+                    </div>
+                    <div class="img-col">
+                        <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=600&auto=format&fit=crop" alt="Réseau professionnel" style="border-radius:10px; border: 1px solid var(--neon-purple);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="entreprise" class="section">
+            <h2 class="section-title">03. PRÉSENTATION DE L'ENTREPRISE <span class="japanese">会社</span></h2>
+            <div class="split-layout">
+                <div class="text-col reveal">
+                    <h3 class="highlight-title">JLM TRANSPORT</h3>
+                    <p style="color: #ccc; margin-bottom: 20px;">
+                        Société par Actions Simplifiée (SAS) fondée en 2018, experte dans le transport routier de fret. Elle se distingue par sa réactivité et sa fiabilité sur les courtes et longues distances.
+                    </p>
+                    <ul style="list-style: none; color: var(--text-white); margin-bottom: 30px; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+                        <li style="margin-bottom: 15px;"><i class="fas fa-map-marker-alt" style="color:var(--neon-cyan); width: 30px;"></i> <strong>Adresse :</strong> 2 Rue du Moutier, 95000 Cergy</li>
+                        <li style="margin-bottom: 15px;"><i class="fas fa-phone-alt" style="color:var(--neon-cyan); width: 30px;"></i> <strong>Téléphone :</strong> 09 86 29 51 27</li>
+                        <li style="margin-bottom: 15px;"><i class="fas fa-users" style="color:var(--neon-cyan); width: 30px;"></i> <strong>Effectif :</strong> 12 Salariés</li>
+                    </ul>
+                </div>
+                <div class="img-col reveal">
+                    <div class="img-frame" style="border: 1px solid var(--neon-purple); padding: 5px;">
+                        <img src="img/jlm trans.jpg" alt="Localisation JLM" class="img-zoom" onerror="this.src='https://placehold.co/600x400?text=Image+Map+Manquante'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="env-travail" class="section">
+            <h2 class="section-title">04. ENVIRONNEMENT DE TRAVAIL <span class="japanese">環境</span></h2>
+            <div class="rhythm-box reveal">
+                <h3 style="color: white; font-family: var(--font-head); font-size: 1.8rem; margin-bottom: 20px;">
+                    <i class="fas fa-building"></i> ORGANISATION HYBRIDE
+                </h3>
+                <div class="grid-2">
+                    <div class="card source-card" style="border-color: var(--neon-purple);">
+                        <div class="icon-box"><i class="fas fa-city" style="font-size: 2.5rem; color: var(--neon-purple);"></i></div>
+                        <h3>3 SEMAINES SUR SITE</h3>
+                        <p>Collaboration directe avec la tutrice, réunions d'équipe et analyse des besoins métier en temps réel.</p>
+                    </div>
+                    <div class="card source-card" style="border-color: var(--neon-cyan);">
+                        <div class="icon-box"><i class="fas fa-home" style="font-size: 2.5rem; color: var(--neon-cyan);"></i></div>
+                        <h3>2 SEMAINES TÉLÉTRAVAIL</h3>
+                        <p>Développement pur en autonomie. Gestion de mon propre planning et responsabilité des livrables.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="materiel" class="section">
+            <h2 class="section-title">05. MATÉRIEL UTILISÉ <span class="japanese">ハード</span></h2>
+            <div class="grid-3 reveal">
+                <div class="card source-card">
+                    <div class="icon-box"><i class="fas fa-laptop-code" style="font-size: 3rem; color: white;"></i></div>
+                    <h3>PC Portable Perso</h3>
+                    <p>Station de travail principale configurée avec mon environnement de développement habituel.</p>
+                </div>
+                <div class="card source-card">
+                    <div class="icon-box"><i class="fas fa-desktop" style="font-size: 3rem; color: white;"></i></div>
+                    <h3>Double Écran</h3>
+                    <p>Indispensable pour coder d'un côté et visualiser le rendu du site (Live Server) de l'autre.</p>
+                </div>
+                <div class="card source-card">
+                    <div class="icon-box"><i class="fas fa-wifi" style="font-size: 3rem; color: white;"></i></div>
+                    <h3>Connexion Fibre</h3>
+                    <p>Débit nécessaire pour les déploiements sur Netlify et les recherches en ligne.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="langages" class="section">
+            <h2 class="section-title">06. LANGAGES UTILISÉS <span class="japanese">言語</span></h2>
+            <div class="grid-3 reveal">
+                <div class="card source-card">
+                    <div class="icon-box"><i class="devicon-html5-plain colored" style="font-size: 3rem;"></i></div>
+                    <h3>HTML5</h3>
+                    <p>Structure sémantique du site pour un meilleur référencement et accessibilité.</p>
+                </div>
+                <div class="card source-card">
+                    <div class="icon-box"><i class="devicon-css3-plain colored" style="font-size: 3rem;"></i></div>
+                    <h3>CSS3</h3>
+                    <p>Mise en forme, animations (Transitions/Keyframes) et design responsive.</p>
+                </div>
+                <div class="card source-card">
+                    <div class="icon-box"><i class="devicon-javascript-plain colored" style="font-size: 3rem;"></i></div>
+                    <h3>JavaScript</h3>
+                    <p>Ajout d'interactivité (menu mobile, animations au scroll).</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="logiciels" class="section">
+            <h2 class="section-title">07. LOGICIELS UTILISÉS <span class="japanese">ソフト</span></h2>
+            <div class="grid-3 reveal">
+                <div class="card source-card">
+                    <div class="icon-box"><i class="devicon-vscode-plain colored" style="font-size: 3rem;"></i></div>
+                    <h3>VS Code</h3>
+                    <p>IDE principal utilisé avec les extensions Live Server et Prettier.</p>
+                </div>
+                <div class="card source-card">
+                    <div class="icon-box"><i class="devicon-trello-plain colored" style="font-size: 3rem;"></i></div>
+                    <h3>Trello</h3>
+                    <p>Organisation des tâches via la méthode Kanban pour suivre l'avancement.</p>
+                </div>
+                <div class="card source-card">
+                    <div class="icon-box"><i class="devicon-chrome-plain colored" style="font-size: 3rem;"></i></div>
+                    <h3>ChatGPT</h3>
+                    <p>Assistance pour le débogage et l'apprentissage de propriétés spécifiques.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="conception" class="section">
+            <h2 class="section-title">08. CONCEPTION <span class="japanese">設計</span></h2>
+            <div class="reveal">
+                <h3 class="highlight-title">INVENTAIRE DES RESSOURCES</h3>
+                <p style="color:#ccc; margin-bottom: 20px;">Rassemblement des éléments graphiques et textuels avant le code :</p>
+                <div class="grid-3">
+                    <div class="card source-card">
+                        <div class="icon-box"><i class="fas fa-file-alt" style="font-size: 3rem; color: #facc15;"></i></div>
+                        <h3>Texte du site</h3>
+                        <p>Historique de l'entreprise, détails des services et informations légales.</p>
+                    </div>
+                    <div class="card source-card">
+                        <div class="icon-box"><i class="fas fa-images" style="font-size: 3rem; color: #facc15;"></i></div>
+                        <h3>Médias & Photos</h3>
+                        <p>Sélection de photos HD des camions et logos officiels.</p>
+                    </div>
+                    <div class="card source-card">
+                        <div class="icon-box"><i class="fas fa-palette" style="font-size: 3rem; color: #facc15;"></i></div>
+                        <h3>Charte Graphique</h3>
+                        <p>Définition de la palette de couleurs et de l'identité visuelle de JLM.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="wireframes" class="section">
+            <h2 class="section-title">09. WIREFRAMES VS RÉALITÉ <span class="japanese">比較</span></h2>
+            <div class="reveal">
+                <p style="color:#ccc; margin-bottom: 30px;">Comparaison directe entre la maquette papier et le résultat final codé :</p>
+                
+                <div class="split-layout" style="margin-bottom: 50px;">
+                    <div class="wireframe-box text-center">
+                        <img src="img/frame-index.png.png" alt="Wireframe Accueil" class="img-zoom" onerror="this.src='https://placehold.co/600x350?text=Wireframe+Manquant'">
+                        <p style="color:var(--neon-cyan); font-size:0.8rem; margin-top:5px;">Maquette Papier Numérisée</p>
+                    </div>
+                    <div class="comparison-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="real-site-box">
+                        <img src="img/jlm site wen.png" alt="Site Final Accueil" class="img-zoom" onerror="this.src='https://placehold.co/600x350?text=Capture+Site+Manquante'">
+                        <p style="color:var(--neon-purple); font-size:0.8rem; text-align:center; margin-top:5px;">Site Final (HTML/CSS)</p>
+                    </div>
+                </div>
+
+                 <div class="split-layout">
+                    <div class="wireframe-box text-center">
+                        <img src="./img/frame2.png" alt="Wireframe Map Généré" style="width:100%; border-radius:5px;">
+                        <p style="color:var(--neon-cyan); font-size:0.8rem; margin-top:5px;">Maquette Conceptuelle</p>
+                    </div>
+                    <div class="comparison-arrow"><i class="fas fa-arrow-right"></i></div>
+                    <div class="real-site-box">
+                        <img src="img/prestation.png" alt="Site Final Map" class="img-zoom" onerror="this.src='https://placehold.co/600x350?text=Capture+Map+Manquante'">
+                        <p style="color:var(--neon-purple); font-size:0.8rem; text-align:center; margin-top:5px;">Site Final (Intégration)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fonctionnalites" class="section">
+            <h2 class="section-title">10. FONCTIONNALITÉS <span class="japanese">機能</span></h2>
+            <div class="split-layout reveal">
+                <div class="text-col">
+                    <h3 class="highlight-title">FORMULAIRE DE CONTACT</h3>
+                    <p style="color:#ddd; margin-bottom: 20px;">
+                        L'un des défis majeurs était de rendre le formulaire fonctionnel sans Back-End (PHP/SQL), le site étant statique.
+                    </p>
+                    <div class="info-box" style="border: 1px solid var(--neon-cyan);">
+                        <h4 style="color:white;"><i class="fas fa-cogs"></i> La Solution : FORMSPREE</h4>
+                        <p style="font-size:0.9rem; color:#aaa; margin-top:10px;">
+                            J'ai utilisé l'API <strong>Formspree</strong> qui intercepte les données HTML et les envoie par email à la direction de JLM Transport.
+                        </p>
+                    </div>
+                </div>
+                <div class="img-col">
+                    <img src="img/site devi.png" alt="Page Contact JLM" class="img-zoom" style="border:2px solid #333;" onerror="this.src='https://placehold.co/600x400?text=Capture+Contact+Manquante'">
+                </div>
+            </div>
+            
+            <div class="terminal-wrapper reveal delay-1" style="margin-top: 50px;">
+                <div class="terminal-header"><span>Extrait du Code Source (VS Code)</span></div>
+                <div class="terminal-body" style="padding:0;">
+                    <img src="img/code.png" alt="Code Source" style="width:100%; display:block;" onerror="this.src='https://placehold.co/800x200?text=Code+Snippet+Manquant'">
+                </div>
+            </div>
+        </section>
+
+        <section id="finalisation" class="section">
+            <h2 class="section-title">11. FINALISATION <span class="japanese">発表</span></h2>
+            <div class="grid-2 reveal">
+                <div class="card source-card" style="border-color: #ffbd2e; text-align:left;">
+                    <div class="icon-box" style="text-align:center;"><i class="fas fa-chalkboard-teacher" style="font-size: 3rem; color: #ffbd2e;"></i></div>
+                    <h3 style="text-align:center;">PRÉSENTATION ORALE</h3>
+                    <p>J'ai organisé une réunion de restitution pour présenter le site fini à l'équipe.</p>
+                </div>
+                <div class="card source-card" style="border-color: #00f3ff; text-align:left;">
+                    <div class="icon-box" style="text-align:center;"><i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: #00f3ff;"></i></div>
+                    <h3 style="text-align:center;">MISE EN LIGNE (NETLIFY)</h3>
+                    <p>Le site a été déployé sur <strong>Netlify</strong> pour assurer un hébergement gratuit et performant.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="bilan" class="section">
+            <h2 class="section-title">12. BILAN DU STAGE <span class="japanese">結論</span></h2>
+            <div class="bilan-grid reveal">
+                <div class="bilan-card positive">
+                    <div class="bilan-header">
+                        <i class="fas fa-plus-circle"></i>
+                        <h3>COMPÉTENCES ACQUISES</h3>
+                    </div>
+                    <ul>
+                        <li><strong>Autonomie :</strong> Gestion complète du projet seul.</li>
+                        <li><strong>Technique :</strong> Maîtrise renforcée de HTML5 / CSS3.</li>
+                        <li><strong>Communication :</strong> Savoir expliquer le technique à des non-initiés.</li>
+                    </ul>
+                </div>
+                <div class="bilan-card negative">
+                    <div class="bilan-header">
+                        <i class="fas fa-minus-circle"></i>
+                        <h3>DIFFICULTÉS & FREINS</h3>
+                    </div>
+                    <ul>
+                        <li><strong>Isolation :</strong> Le télétravail demande une grande autodiscipline.</li>
+                        <li><strong>Problèmes Techniques :</strong> Quelques blocages temporaires avant de trouver les bonnes solutions.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="personal-conclusion-block reveal delay-1">
+                <div class="pc-header">
+                    <img src="img/profil.png" alt="Pierre" class="pc-avatar" onerror="this.src='https://placehold.co/100'">
+                    <div class="pc-meta">
+                        <h3>CONCLUSION GÉNÉRALE</h3>
+                        <span>Pierre Macuh • BTS SIO</span>
+                    </div>
+                </div>
+                <div class="pc-body">
+                    <p>
+                        "Ce stage m'a beaucoup appris, bien au-delà du code. J'ai compris qu'un développeur ne fait pas qu'écrire des lignes, il apporte des <strong>solutions</strong>. Voir mon site utilisé par JLM Transport est ma plus belle réussite."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/veille.js"></script>
+</body>
+</html>

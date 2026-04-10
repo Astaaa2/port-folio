@@ -1,0 +1,103 @@
+:root {
+    --bg-dark: #0a0a0a; 
+    --accent-red: #d90429; 
+    --text-light: #edf2f4;
+    --text-gray: #8d99ae;
+    --glass-bg: rgba(20, 20, 20, 0.85); 
+    --font-main: 'Poppins', sans-serif;
+    --font-jp: 'Noto Sans JP', sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background-color: var(--bg-dark); color: var(--text-light); font-family: var(--font-main); overflow-x: hidden; }
+
+/* Background style */
+.japanese-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at top right, #1a1a1a, var(--bg-dark)); z-index: -2; }
+.bg-kanji { position: absolute; font-family: var(--font-jp); font-size: 25rem; color: rgba(217, 4, 41, 0.03); writing-mode: vertical-rl; top: 5%; right: 5%; pointer-events: none; }
+
+.skills-container { max-width: 1000px; margin: 120px auto 60px auto; padding: 0 20px; }
+.page-title { font-family: var(--font-jp); font-size: 2.8rem; text-align: center; margin-bottom: 60px; letter-spacing: 2px; }
+
+/* Layout - 2 colonnes */
+.e5-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* Cards style */
+.info-card, .download-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    border-left: 4px solid var(--accent-red);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+.card-header i { font-size: 2rem; color: var(--accent-red); }
+.card-header h2 { font-family: var(--font-jp); font-size: 1.4rem; letter-spacing: 1px; }
+
+.card-content p {
+    color: var(--text-gray);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
+.card-content strong { color: var(--text-light); }
+.center { text-align: center; }
+
+/* Le Bouton Stylé */
+.main-download-btn {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #d90429 0%, #8a0319 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    margin-top: 30px;
+    padding: 5px;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px rgba(217, 4, 41, 0.3);
+}
+
+.btn-icon {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.btn-text {
+    flex-grow: 1;
+    padding: 0 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.main-download-btn:hover {
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 15px 30px rgba(217, 4, 41, 0.5);
+}
+
+/* Animations */
+.reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+.delay-1 { transition-delay: 0.2s; }
+
+/* Responsive */
+@media (max-width: 850px) {
+    .e5-layout { grid-template-columns: 1fr; }
+}

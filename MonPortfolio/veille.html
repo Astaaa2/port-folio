@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille Techno | 5G Automobile</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/veille.css">
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+    <div class="scanlines"></div>
+
+    <nav class="side-nav">
+        <a href="index.html" class="nav-home-btn" title="Retour Accueil"><i class="fas fa-home"></i></a>
+        <div class="nav-separator"></div>
+        <ul>
+            <li><a href="#cover" class="active" data-text="00. Cover">00</a></li>
+            <li><a href="#intro" data-text="01. Intro">01</a></li>
+            <li><a href="#sources" data-text="02. Sources">02</a></li>
+            <li><a href="#definition" data-text="03. Technique 5G">03</a></li>
+            <li><a href="#pourquoi" data-text="04. Latence">04</a></li>
+            <li><a href="#protocoles" data-text="05. Protocoles V2X">05</a></li>
+            <li><a href="#ota" data-text="06. Système OTA">06</a></li>
+            <li><a href="#situation" data-text="07. Situation">07</a></li>
+            <li><a href="#avantages" data-text="08. Cas d'usages">08</a></li>
+            <li><a href="#risques" data-text="09. Contraintes">09</a></li>
+            <li><a href="#garage" data-text="10. Garage">10</a></li>
+            <li><a href="#bilan" data-text="11. Conclusion">11</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        
+        <section id="cover" class="section full-screen">
+            <div class="cover-content reveal">
+                <p class="subtitle-top">DOSSIER DE VEILLE TECHNOLOGIQUE • BTS SIO</p>
+                <h1 class="mega-title">L'assistance de la 5G <span class="hollow">Dans AUTOMOBILE</span></h1>
+                <div class="separator-line"></div>
+                <div class="cover-footer">
+                    <span>PIERRE MACUH</span>
+                    <span>2025</span>
+                    <span><i class="fas fa-wifi"></i> CONNECTED MOBILITY</span>
+                </div>
+                <a href="#intro" class="scroll-down"><i class="fas fa-chevron-down"></i></a>
+            </div>
+        </section>
+
+        <section id="intro" class="section">
+            <div class="glass-container reveal">
+                <span class="jap-deco">未来</span>
+                <h2 class="section-title-small">INTRODUCTION</h2>
+                
+                <div class="intro-grid">
+                    <div class="info-box">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=400&auto=format&fit=crop" alt="Data Concept" style="width: 100%; border-radius: 8px; margin-bottom: 15px; object-fit: cover; height: 120px;">
+                        <h3><i class="fas fa-search"></i> Définition Veille</h3>
+                        <p>c'est tout simplement se tenir au courant des nouveautés dans son métier. C'est l'habitude de surveiller les innovations, les nouveaux outils ou les nouvelles méthodes pour rester à jour et ne pas se laisser dépasser par la concurrence.</p>
+                    </div>
+                    <div class="info-box">
+                        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=400&auto=format&fit=crop" alt="Automobile et code" style="width: 100%; border-radius: 8px; margin-bottom: 15px; object-fit: cover; height: 120px;">
+                        <h3><i class="fas fa-car-battery"></i> Pourquoi ce sujet ?</h3>
+                        <p>J'ai choisi ce sujet parce que je suis passionné par l'automobile et l'informatique.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section id="sources" class="section" style="overflow: visible;">
+    <h2 class="section-title">02. OUTILS DE VEILLE <span class="japanese">情報源</span></h2>
+
+    <style>
+        /* Le conteneur principal reste en pleine largeur (100vw). 
+          J'ai ajouté un peu plus de "padding" pour que les grandes cartes respirent.
+        */
+        .marquee-wrapper {
+            position: relative;
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+            margin-right: calc(-50vw + 50%);
+            overflow: hidden; 
+            padding: 50px 0; 
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+
+        /*
+          La piste d'animation. L'écart (gap) entre les cartes est passé à 40px.
+        */
+        .marquee-track {
+            display: flex;
+            gap: 40px; 
+            width: max-content; 
+            animation: scroll-left 35s linear infinite;
+        }
+
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } 
+        }
+
+        /* Design des cartes : 
+          Largeur passée de 180px à 240px.
+          Padding augmenté pour bien englober les grands logos.
+        */
+        .marquee-card {
+            background: rgba(20, 20, 20, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 35px 20px; 
+            width: 240px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .marquee-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.2);
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(20, 20, 20, 0.9);
+            z-index: 10;
+        }
+
+        /* Les logos :
+          Hauteur passée de 55px à 80px pour les rendre bien visibles.
+          Ajout d'un léger border-radius au cas où tes images ont un fond carré.
+        */
+        .marquee-logo {
+            height: 80px; 
+            max-width: 150px;
+            margin-bottom: 20px;
+            object-fit: contain;
+            border-radius: 10px;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.1));
+            transition: 0.3s;
+        }
+
+        .marquee-card:hover .marquee-logo {
+            filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.4));
+        }
+
+        .constructeur-card {
+            border-bottom: 3px solid #ff5f56;
+        }
+        
+        .constructeur-card:hover {
+            border-color: #ff5f56;
+            box-shadow: 0 0 25px rgba(255, 95, 86, 0.2);
+        }
+
+        /* Classe spécifique pour le texte : 
+          Taille passée de 1rem à 1.3rem.
+        */
+        .marquee-text {
+            font-size: 1.3rem;
+            color: white;
+            margin: 0;
+            text-align: center;
+        }
+    </style>
+
+    <div class="marquee-wrapper reveal">
+        <div class="marquee-track">
+            
+            <div class="marquee-card">
+                <img src="./img/google alerte.png" alt="Google Alerts" class="marquee-logo">
+                <h3 class="marquee-text">Google Alerts</h3>
+            </div>
+            <div class="marquee-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube" class="marquee-logo">
+                <h3 class="marquee-text">YouTube</h3>
+            </div>
+            <div class="marquee-card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/b/bd/Reddit_Logo_Icon.svg" alt="Reddit" class="marquee-logo" style="border-radius: 50%;">
+                <h3 class="marquee-text">Reddit</h3>
+            </div>
+            <div class="marquee-card">
+                <img src="./img/dailymotion.png" alt="Dailymotion" class="marquee-logo">
+                <h3 class="marquee-text">Dailymotion</h3>
+            </div>
+            <div class="marquee-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg" alt="Gemini" class="marquee-logo">
+                <h3 class="marquee-text">Gemini</h3>
+            </div>
+            <div class="marquee-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Claude_AI_logo.svg" alt="Claude AI" class="marquee-logo" style="filter: invert(1);"> 
+                <h3 class="marquee-text">Claude AI</h3>
+            </div>
+
+            <div class="marquee-card constructeur-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Audi-Logo_2016.svg" alt="Audi" class="marquee-logo" style="mix-blend-mode: screen;">
+                <h3 class="marquee-text">Audi</h3>
+            </div>
+            <div class="marquee-card constructeur-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Mercedes-Logo.svg" alt="Mercedes" class="marquee-logo" style="mix-blend-mode: screen;">
+                <h3 class="marquee-text">Mercedes</h3>
+            </div>
+            <div class="marquee-card constructeur-card">
+                <img src="./img/teslalogo.png" alt="Tesla" class="marquee-logo">
+                <h3 class="marquee-text">Tesla</h3>
+            </div>
+
+            <div class="marquee-card">
+                <img src="./img/google alerte.png" alt="Google Alerts" class="marquee-logo">
+                <h3 class="marquee-text">Google Alerts</h3>
+            </div>
+            <div class="marquee-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/b/b8/YouTube_Logo_2017.svg" alt="YouTube" class="marquee-logo">
+                <h3 class="marquee-text">YouTube</h3>
+            </div>
+            <div class="marquee-card">
+                <img src="https://upload.wikimedia.org/wikipedia/en/b/bd/Reddit_Logo_Icon.svg" alt="Reddit" class="marquee-logo" style="border-radius: 50%;">
+                <h3 class="marquee-text">Reddit</h3>
+            </div>
+            <div class="marquee-card">
+                <img src="./img/dailymotion.png" alt="Dailymotion" class="marquee-logo">
+                <h3 class="marquee-text">Dailymotion</h3>
+            </div>
+            <div class="marquee-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Google_Gemini_logo.svg" alt="Gemini" class="marquee-logo">
+                <h3 class="marquee-text">Gemini</h3>
+            </div>
+            <div class="marquee-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/8/8a/Claude_AI_logo.svg" alt="Claude AI" class="marquee-logo" style="filter: invert(1);"> 
+                <h3 class="marquee-text">Claude AI</h3>
+            </div>
+
+            <div class="marquee-card constructeur-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/92/Audi-Logo_2016.svg" alt="Audi" class="marquee-logo" style="mix-blend-mode: screen;">
+                <h3 class="marquee-text">Audi</h3>
+            </div>
+            <div class="marquee-card constructeur-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/Mercedes-Logo.svg" alt="Mercedes" class="marquee-logo" style="mix-blend-mode: screen;">
+                <h3 class="marquee-text">Mercedes</h3>
+            </div>
+            <div class="marquee-card constructeur-card">
+                <img src="./img/teslalogo.png" alt="Tesla" class="marquee-logo">
+                <h3 class="marquee-text">Tesla</h3>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="definition" class="section">
+    <h2 class="section-title">03. QU'EST-CE QUE LA 5G ? <span class="japanese">定義</span></h2>
+    
+    <div class="split-layout">
+        <div class="text-col reveal">
+            <h3 class="highlight-title">LE MOTEUR DE L'AUTOMOBILE CONNECTÉE</h3>
+            
+            <p class="text-justified">
+                La <strong>5G</strong> est la cinquième génération de réseau mobile. Bien plus qu'une simple mise à jour de la 4G pour avoir de la connexion sur son téléphone, c'est une technologie conçue pour tout connecter simultanément (l'Internet des Objets) avec une puissance et une stabilité inédites.
+            </p>
+            
+            <div class="info-box" style="margin-top: 20px;">
+                <h4 style="color: var(--neon-cyan); margin-bottom: 15px;">Pourquoi est-ce si utile pour l'automobile ?</h4>
+                <ul style="padding-left:20px; color:#ccc;">
+                    <li style="margin-bottom: 10px;"><strong>La voiture devient "sociable" :</strong> La 5G permet aux véhicules de parler avec leur environnement (feux de signalisation, autres voitures, péages) pour anticiper le trafic.</li>
+                    
+                    <li style="margin-bottom: 10px;"><strong>Des réflexes surhumains :</strong> Pour éviter un accident en conduite autonome, l'information doit circuler sans aucun délai. La 5G supprime presque totalement les temps d'attente (latence).</li>
+                    
+                    <li><strong>Gestion des données massives :</strong> Les capteurs et caméras d'une voiture moderne génèrent une quantité folle de données.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="img-col reveal">
+            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1000&auto=format&fit=crop" alt="Réseau 5G et flux de données">
+        </div>
+    </div>
+</section>
+
+        <section id="pourquoi" class="section">
+            <h2 class="section-title">04. LA GUERRE DE LA LATENCE <span class="japanese">速度</span></h2>
+            <div class="split-layout">
+                <div class="text-col reveal">
+                    <h3 class="highlight-title">LE TEMPS RÉEL CRITIQUE</h3>
+                    <p class="text-justified">
+                        Dans l'assistance automobile, le débit de données (Gbps) importe moins que la <strong>latence</strong> (ping). 
+                    </p>
+                    <p class="text-justified">
+                        À 130 km/h, un véhicule parcourt environ <strong>36 mètres par seconde</strong>. Le délai entre la détection d'un danger par un capteur et le déclenchement des freins doit être proche de zéro pour éviter l'impact.
+                    </p>
+                    
+                    <div class="chart-container">
+                        <div class="bar-group">
+                            <label>Réflexe Humain (~250ms)</label>
+                            <div class="progress-bar"><div class="fill human" style="width: 80%;"></div></div>
+                        </div>
+                        <div class="bar-group">
+                            <label>Réseau 4G (~50ms)</label>
+                            <div class="progress-bar"><div class="fill g4" style="width: 25%;"></div></div>
+                        </div>
+                        <div class="bar-group">
+                            <label>Réseau 5G ultra-fiable (1ms)</label>
+                            <div class="progress-bar"><div class="fill g5" style="width: 2%;"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="img-col reveal">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop" alt="Speed Light">
+                </div>
+            </div>
+        </section>
+
+        <section id="protocoles" class="section">
+            <h2 class="section-title">05. LES PROTOCOLES V2X <span class="japanese">通信</span></h2>
+            <p class="intro-text reveal">Le standard <strong>C-V2X (Cellular Vehicle-to-Everything)</strong> définit comment l'automobile dialogue avec son environnement.</p>
+            
+            <div class="grid-3">
+                <div class="card protocol-card reveal" onclick="toggleDetails(this)">
+                    <div class="card-visual">
+                        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=800&auto=format&fit=crop" alt="V2V Cars">
+                        <div class="overlay-badge">V2V</div>
+                    </div>
+                    <div class="card-body">
+                        <h3>Vehicle to Vehicle</h3>
+                        <p>Communication de poste à poste entre véhicules.</p>
+                        <div class="details hidden">Partage immédiat de la vitesse, de l'angle de braquage et des alertes de freinage d'urgence (EEBL) aux voitures environnantes.</div>
+                        <button class="toggle-btn">+</button>
+                    </div>
+                </div>
+
+                <div class="card protocol-card reveal delay-1" onclick="toggleDetails(this)">
+                    <div class="card-visual">
+                        <img src="https://images.unsplash.com/photo-1619059558110-c45be64b73ae?q=80&w=687&auto=format&fit=crop" alt="V2I Infrastructure">
+                        <div class="overlay-badge">V2I</div>
+                    </div>
+                    <div class="card-body">
+                        <h3>Vehicle to Infra</h3>
+                        <p>Dialogue avec les équipements connectés de la route.</p>
+                        <div class="details hidden">Communication avec les feux tricolores (GLOSA - Green Light Optimization) et les panneaux à messages variables.</div>
+                        <button class="toggle-btn">+</button>
+                    </div>
+                </div>
+
+                <div class="card protocol-card reveal delay-2" onclick="toggleDetails(this)">
+                    <div class="card-visual">
+                        <img src="https://images.unsplash.com/photo-1517420879524-86d64ac2f339?q=80&w=600&auto=format&fit=crop" alt="V2P Pedestrian">
+                        <div class="overlay-badge">V2P</div>
+                    </div>
+                    <div class="card-body">
+                        <h3>Vehicle to Pedestrian</h3>
+                        <p>Détection des usagers vulnérables (VRU).</p>
+                        <div class="details hidden">La 5G détecte le smartphone d'un piéton caché derrière un bus et alerte le véhicule de sa présence imminente sur la chaussée.</div>
+                        <button class="toggle-btn">+</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ota" class="section">
+            <h2 class="section-title">06. ARCHITECTURE O.T.A <span class="japanese">更新</span></h2>
+            <div class="terminal-wrapper reveal">
+                <div class="terminal-header">
+                    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                    <span>Admin@Véhicule:~ Over-The-Air Update</span>
+                </div>
+                <div class="terminal-body">
+                    <p>> Establishing secure IPsec tunnel via 5G slice...</p>
+                    <p class="success">> Connection Established (Ping: 1.2ms)</p>
+                    <p>> Downloading Firmware Patch [ADAS Engine v4.2]...</p>
+                    <p>> [██████████████] 100% (Transfer rate: 1.5 Gbps)</p>
+                    <p class="comment">// L'assistance au maintien de voie et la gestion des radars ont été reprogrammées à distance.</p>
+                    <p>> <span class="highlight">Update Complete: Autopilot Performance +20%</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="situation" class="section">
+            <h2 class="section-title">07. SCÉNARIO CRITIQUE <span class="japanese">シナリオ</span></h2>
+            
+            <div class="scenario-container reveal">
+                <div class="scenario-image">
+                    <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?q=80&w=1000&auto=format&fit=crop" alt="Conduite sous pluie">
+                </div>
+                <div class="scenario-text">
+                    <h3>LE DANGER INVISIBLE</h3>
+                    <p>
+                        <strong>Le problème :</strong> Les caméras et capteurs LiDAR ont une "ligne de vue" physique. Ils ne peuvent pas voir à travers un bâtiment ou derrière un virage serré.
+                    </p>
+                    <p>
+                        <strong>La faille :</strong> Un véhicule est immobilisé derrière un virage sans visibilité. Le temps qu'il entre dans le champ de vision de vos capteurs, la distance de freinage est insuffisante.
+                    </p>
+                    <p class="solution">
+                        <strong>La solution 5G (V2V / V2N) :</strong> Au moment du choc, le véhicule accidenté a broadcasté un signal de détresse géolocalisé. Votre voiture le capte via le réseau à plus d'1 km de distance et pré-charge les freins bien avant le virage.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+<section id="avantages" class="section">
+    <h2 class="section-title">08. LES 3 AVANTAGES CLÉS <span class="japanese">利益</span></h2>
+    
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; max-width: 1000px; margin: 0 auto;">
+        
+        <div class="card source-card reveal" style="width: 45%; min-width: 300px; padding: 0; text-align: left; overflow: hidden; border-color: #ff5f56;">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=600&auto=format&fit=crop" alt="Aide conduite" style="width: 100%; height: 180px; object-fit: cover;">
+            <div style="padding: 25px;">
+                <h3 style="color:white; display:flex; align-items:center; gap:10px; font-size:1.2rem;">
+                    <i class="fas fa-car" style="color: #ff5f56;"></i> Aide à la conduite
+                </h3>
+                <p style="color:#ccc; margin-top:10px; font-size: 0.95rem;">La 5G transmet les dangers instantanément pour aider le conducteur à réagir plus vite face aux obstacles.</p>
+            </div>
+        </div>
+
+        <div class="card source-card reveal delay-1" style="width: 45%; min-width: 300px; padding: 0; text-align: left; overflow: hidden; border-color: #4ade80;">
+            <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?q=80&w=600&auto=format&fit=crop" alt="Trafic" style="width: 100%; height: 180px; object-fit: cover;">
+            <div style="padding: 25px;">
+                <h3 style="color:white; display:flex; align-items:center; gap:10px; font-size:1.2rem;">
+                    <i class="fas fa-traffic-light" style="color: #4ade80;"></i> Fin des embouteillages
+                </h3>
+                <p style="color:#ccc; margin-top:10px; font-size: 0.95rem;">Les voitures et les feux synchronisent leurs vitesses ensemble pour fluidifier le trafic routier en temps réel.</p>
+            </div>
+        </div>
+
+        <div class="card source-card reveal delay-2" style="width: 45%; min-width: 300px; padding: 0; text-align: left; overflow: hidden; border-color: var(--neon-cyan);">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600&auto=format&fit=crop" alt="Mise à jour" style="width: 100%; height: 180px; object-fit: cover;">
+            <div style="padding: 25px;">
+                <h3 style="color:white; display:flex; align-items:center; gap:10px; font-size:1.2rem;">
+                    <i class="fas fa-wifi" style="color: var(--neon-cyan);"></i> Mises à jour à distance
+                </h3>
+                <p style="color:#ccc; margin-top:10px; font-size: 0.95rem;">La voiture télécharge ses améliorations système toute seule, plus besoin de se déplacer au garage.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="risques" class="section">
+    <h2 class="section-title">09. DÉFIS & INCONVÉNIENTS <span class="japanese">危険</span></h2>
+    
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; max-width: 1000px; margin: 0 auto;">
+        
+        <div class="card source-card reveal" style="width: 45%; min-width: 300px; padding: 0; text-align: left; overflow: hidden; border-color: #ff5f56;">
+            <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?q=80&w=600&auto=format&fit=crop" alt="Infra" style="width: 100%; height: 160px; object-fit: cover;">
+            <div style="padding: 25px;">
+                <h3 style="color:white; display:flex; align-items:center; gap:10px; font-size:1.2rem;">
+                    <i class="fas fa-coins" style="color: #ff5f56;"></i> Le coût d'installation
+                </h3>
+                <p style="color:#ccc; margin-top:10px; font-size: 0.95rem;">Couvrir toutes les routes en 5G coûte extrêmement cher car il faut installer des milliers de petites antennes un peu partout.</p>
+            </div>
+        </div>
+
+        <div class="card source-card reveal delay-1" style="width: 45%; min-width: 300px; padding: 0; text-align: left; overflow: hidden; border-color: #ffbd2e;">
+            <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600&auto=format&fit=crop" alt="Hacking" style="width: 100%; height: 160px; object-fit: cover;">
+            <div style="padding: 25px;">
+                <h3 style="color:white; display:flex; align-items:center; gap:10px; font-size:1.2rem;">
+                    <i class="fas fa-user-secret" style="color: #ffbd2e;"></i> Le risque de piratage
+                </h3>
+                <p style="color:#ccc; margin-top:10px; font-size: 0.95rem;">Plus une voiture est connectée à internet, plus elle devient une cible facile pour les hackers qui voudraient en prendre le contrôle.</p>
+            </div>
+        </div>
+
+        <div class="card source-card reveal delay-2" style="width: 45%; min-width: 300px; padding: 0; text-align: left; overflow: hidden; border-color: var(--neon-cyan);">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=600&auto=format&fit=crop" alt="Data" style="width: 100%; height: 160px; object-fit: cover;">
+            <div style="padding: 25px;">
+                <h3 style="color:white; display:flex; align-items:center; gap:10px; font-size:1.2rem;">
+                    <i class="fas fa-user-shield" style="color: var(--neon-cyan);"></i> La vie privée
+                </h3>
+                <p style="color:#ccc; margin-top:10px; font-size: 0.95rem;">La voiture enregistre tous nos déplacements en permanence. Il faut absolument garantir que ces données ne tombent pas entre de mauvaises mains.</p>
+            </div>
+        </div>
+
+        <div class="card source-card reveal delay-3" style="width: 45%; min-width: 300px; padding: 0; text-align: left; overflow: hidden; border-color: var(--neon-purple);">
+            <img src="https://images.unsplash.com/photo-1584905066893-7d5c142ba4e1?q=80&w=600&auto=format&fit=crop" alt="Ondes" style="width: 100%; height: 160px; object-fit: cover;">
+            <div style="padding: 25px;">
+                <h3 style="color:white; display:flex; align-items:center; gap:10px; font-size:1.2rem;">
+                    <i class="fas fa-wave-square" style="color: var(--neon-purple);"></i> La pollution des ondes
+                </h3>
+                <p style="color:#ccc; margin-top:10px; font-size: 0.95rem;">La multiplication des antennes pour capter la 5G augmente la pollution électromagnétique, posant des questions sur l'impact pour la santé des habitants.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+        <section id="garage" class="section">
+            <h2 class="section-title">10. INTÉGRATION CONSTRUCTEURS <span class="japanese">ガレージ</span></h2>
+            <div class="cars-scroll-container reveal">
+                
+                <div class="car-card">
+                    <div class="img-wrapper">
+                        <img src="https://media.drivingelectric.com/image/private/s--X-WVjvBW--/f_auto,t_content-image-full-desktop@1/v1698686429/drivingelectric/2023-10/Tesla%20Model%203%20facelift%201_awovfc.jpg" alt="Tesla">
+                        <div class="brand-logo-small"><img src="img/teslalogo.png" alt="Tesla"></div>
+                    </div>
+                    <div class="car-info">
+                        <small>TESLA</small>
+                        <h3>MODEL 3</h3>
+                        <ul style="font-size: 0.85rem; color: #aaa; margin-bottom: 15px; padding-left: 20px;">
+                            <li>Upload massif de télémétrie (Shadow Mode) pour entraîner l'Intelligence Artificielle centrale.</li>
+                            <li>Architecture logicielle unifiée permettant des patchs réseau (OTA) très profonds.</li>
+                        </ul>
+                        <a href="https://www.tesla.com/fr_fr/model3" target="_blank" class="model-link">Voir Fiche &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <div class="img-wrapper">
+                        <img src="https://www.topgear-magazine.fr/wp-content/uploads/2024/06/Audi-RS-e-tron_GT_1.jpg" alt="Audi">
+                         <div class="brand-logo-small">AUDI</div>
+                    </div>
+                    <div class="car-info">
+                        <small>AUDI</small>
+                        <h3>E-TRON GT</h3>
+                        <ul style="font-size: 0.85rem; color: #aaa; margin-bottom: 15px; padding-left: 20px;">
+                            <li>Pionnier du système "Traffic Light Information" via protocole C-V2X natif.</li>
+                            <li>La voiture se synchronise avec les serveurs de la ville pour afficher le timing exact des feux rouges.</li>
+                        </ul>
+                        <a href="https://www.audi.fr/" target="_blank" class="model-link">Voir Fiche &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <div class="img-wrapper">
+                        <img src="https://cdn.motor1.com/images/mgl/ojBmep/s3/mercedes-amg-eqs-53-de-brabus.jpg" alt="Mercedes">
+                        <div class="brand-logo-small"><img src="img/mercedeslogo.png" alt="Mercedes"></div>
+                    </div>
+                    <div class="car-info">
+                        <small>MERCEDES</small>
+                        <h3>EQS</h3>
+                        <ul style="font-size: 0.85rem; color: #aaa; margin-bottom: 15px; padding-left: 20px;">
+                            <li>Utilise le "Drive Pilot" (Niveau 3 d'autonomie légale).</li>
+                            <li>Dépend de la 5G pour streamer et mettre à jour une cartographie Haute Définition centimétrique en temps réel.</li>
+                        </ul>
+                        <a href="https://www.mercedes-benz.fr/" target="_blank" class="model-link">Voir Fiche &rarr;</a>
+                    </div>
+                </div>
+
+                <div class="car-card">
+                    <div class="img-wrapper">
+                        <img src="https://cdn.vroomsupport.be/media/11a78b6d-ab41-11ef-8cc7-e2b3cae93ddc.webp" alt="BMW iX">
+                        <div class="brand-logo-small"><img src="img/logobmw.jpg" alt="BMW"></div>
+                    </div>
+                    <div class="car-info">
+                        <small>BMW</small>
+                        <h3>iX</h3>
+                        <ul style="font-size: 0.85rem; color: #aaa; margin-bottom: 15px; padding-left: 20px;">
+                            <li>Intègre une "Personal eSIM" double antenne pour fiabiliser le signal.</li>
+                            <li>Conçue pour déporter le traitement d'images complexes vers l'Edge Computing plutôt que via ses processeurs internes.</li>
+                        </ul>
+                        <a href="https://www.bmw.fr/" target="_blank" class="model-link">Voir Fiche &rarr;</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+<section id="bilan" class="section">
+    
+<div class="personal-conclusion-block reveal">
+    
+    <div class="pc-header">
+        <img src="./img/profil.png" alt="Pierre" class="pc-avatar">
+        <div class="pc-meta">
+            <h3>VISION INFORMATIQUE</h3>
+            <span>Pierre Macuh • Étudiant BTS SIO</span>
+        </div>
+    </div>
+    
+    <div class="pc-body">
+        <p>"Pour résumer simplement : la voiture d'aujourd'hui n'est plus seulement mécanique, c'est devenu un énorme ordinateur sur roues. Et la 5G, c'est tout simplement le câble invisible qui la relie au monde pour éviter les accidents."</p>
+        
+        <p>"Pour nous, futurs professionnels de l'IT, c'est un défi immense. Demain, notre mission ne sera plus de protéger de simples ordinateurs de bureau, mais de réussir à sécuriser un engin de deux tonnes lancé à 130 km/h contre les cyberattaques."</p>
+    </div>
+</div>
+
+    <div class="video-links-container reveal delay-1" style="margin-top: 50px; text-align: center;">
+        
+        <h3 style="color: var(--neon-cyan); margin-bottom: 30px; font-size: 1.5rem;">
+            <i class="fas fa-satellite-dish"></i> 15 Ressources, Articles & Vidéos
+        </h3>
+        
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px;">
+            
+            <a href="https://www.youtube.com/results?search_query=V2X+vehicule+connecte" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=500&auto=format&fit=crop" alt="Cyber tech" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fab fa-youtube" style="color: red;"></i> YouTube : Le V2X</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Découvre en vidéo comment les véhicules parlent avec la route.</p>
+                </div>
+            </a>
+
+            <a href="https://www.youtube.com/results?search_query=voiture+autonome+5g" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?q=80&w=500&auto=format&fit=crop" alt="Tech Lines" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fab fa-youtube" style="color: red;"></i> YouTube : Conduite 5G</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Sélection de reportages sur la voiture 100% autonome et la 5G.</p>
+                </div>
+            </a>
+
+            <a href="https://www.latribuneauto.com/reportages/technologie/11223-la-voiture-connectee-en-5g-detecte-les-pietons-les-cyclistes-et-les-obstacles-statiques" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=500&auto=format&fit=crop" alt="Réseau Monde" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fas fa-newspaper" style="color: #4ade80;"></i> Les Numériques</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Dossier complet expliquant le rôle vital du réseau pour l'auto.</p>
+                </div>
+            </a>
+
+            <a href="https://www.youtube.com/results?search_query=cybersecurite+voiture+connectee" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?q=80&w=500&auto=format&fit=crop" alt="Drone et data" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fab fa-youtube" style="color: red;"></i> YouTube : Hacking Auto</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Vidéos sur les failles de sécurité et le piratage des voitures.</p>
+                </div>
+            </a>
+
+            <a href="https://www.auto-innovations.com/communiques.php?id=2982" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8dm9pdHVyZXxlbnwwfHwwfHx8MA%3D%3D" alt="Dashboard" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fas fa-newspaper" style="color: #4ade80;"></i> Frandroid</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Toute l'actualité des télécoms et le déploiement de la 5G.</p>
+                </div>
+            </a>
+
+            <a href="https://www.youtube.com/results?search_query=edge+computing+automobile" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=500&auto=format&fit=crop" alt="Smart City Glass" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fab fa-youtube" style="color: red;"></i> YouTube : Edge Computing</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Comment les calculs lourds sont déportés sur les antennes relais.</p>
+                </div>
+            </a>
+
+            <a href="https://www.automobile-propre.com/dossiers/voiture-connectee/" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1515162816999-a0c47dc192f7?q=80&w=500&auto=format&fit=crop" alt="Fibre optique" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fas fa-newspaper" style="color: #4ade80;"></i> Automobile Propre</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Dossier sur les avantages de la voiture hyper-connectée.</p>
+                </div>
+            </a>
+
+            <a href="https://www.youtube.com/results?search_query=test+5g+autoroute" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1496096265110-f83ad7f96608?q=80&w=500&auto=format&fit=crop" alt="Autoroute nuit" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fab fa-youtube" style="color: red;"></i> YouTube : Tests 5G</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Reportages sur les essais de connexion sur autoroute.</p>
+                </div>
+            </a>
+
+            <a href="https://www.usinenouvelle.com/article/avis-d-expert-les-vehicules-autonomes-n-ont-pas-besoin-de-5g-pour-rouler.N939291" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1494905998402-395d579af36f?q=80&w=500&auto=format&fit=crop" alt="Volant voiture" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fas fa-newspaper" style="color: #4ade80;"></i> L'Usine Nouvelle</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Veille sur les menaces informatiques dans l'industrie auto.</p>
+                </div>
+            </a>
+
+            <a href="https://www.journaldunet.com/economie/services/1208975-5g-v2x-operateurs-telecom-sera-voiture-autonome/" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1485291571150-772bcfc10da5?q=80&w=500&auto=format&fit=crop" alt="Feux tricolores flous" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fas fa-newspaper" style="color: #4ade80;"></i> Journal du Net</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Comment la ville de demain dialoguera avec nos véhicules.</p>
+                </div>
+            </a>
+
+            <a href="https://hellofuture.orange.com/fr/connectee-voire-autonome-le-futur-de-la-voiture-avec-le-reseau-5g/" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHZvaXR1cmV8ZW58MHx8MHx8fDA%3D" alt="Serveur salle" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fas fa-newspaper" style="color: #4ade80;"></i> Le Big Data</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">La gestion des données massives générées par les capteurs.</p>
+                </div>
+            </a>
+
+            <a href="https://www.sia-partners.com/fr/publications/publications-de-nos-experts/la-5g-une-revolution-pour-lautomobile-connectee" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1542362567-b07e54358753?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fHZvaXR1cmV8ZW58MHx8MHx8fDA%3D" alt="Antenne Relais" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fas fa-newspaper" style="color: #4ade80;"></i> L'Usine Digitale</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Toute l'innovation sur la mobilité connectée (V2X, OTA).</p>
+                </div>
+            </a>
+
+            <a href="https://www.youtube.com/results?search_query=mise+a+jour+OTA+voiture" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1498887960847-2a5e46312788?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fHZvaXR1cmV8ZW58MHx8MHx8fDA%3D" alt="Ville lumineuse" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fab fa-youtube" style="color: red;"></i> YouTube : Updates OTA</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Comment les constructeurs mettent à jour les voitures à distance.</p>
+                </div>
+            </a>
+
+            <a href="https://www.youtube.com/results?search_query=latence+5g+explication" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1505576391880-b3f9d713dc4f?q=80&w=500&auto=format&fit=crop" alt="Feu rouge urbain" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fab fa-youtube" style="color: red;"></i> YouTube : La Latence</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Comprendre l'importance du Ping réduit pour la sécurité routière.</p>
+                </div>
+            </a>
+
+            <a href="https://www.latribuneauto.com/reportages/technologie/11069-le-standard-de-telecommunication-5g-accelere-le-deploiement-de-la-conduite-autonome" target="_blank" class="card source-card" style="width: 30%; min-width: 280px; padding: 0; text-align: left; overflow: hidden; text-decoration: none;">
+                <img src="https://images.unsplash.com/photo-1623006772851-a8bf2c47d304?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjd8fHZvaXR1cmV8ZW58MHx8MHx8fDA%3D" alt="Code Binaire" style="width: 100%; height: 150px; object-fit: cover;">
+                <div style="padding: 15px;">
+                    <h4 style="color: white; font-size: 1rem;"><i class="fas fa-newspaper" style="color: #4ade80;"></i> 01net Actu</h4>
+                    <p style="color: #aaa; font-size: 0.85rem; margin-top: 5px;">Les dernières nouveautés sur les protocoles de communication.</p>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+    </main>
+
+    <script src="js/veille.js"></script>
+</body>
+</html>

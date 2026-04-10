@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage 2 | Lycée La Tournelle</title>
+    
+    <link rel="stylesheet" href="css/veille.css">
+    
+    <style>
+        /* Styles pour comparer visuellement différents éléments. */
+        .wireframe-box { border: 2px dashed var(--neon-cyan); padding: 10px; background: rgba(0, 243, 255, 0.05); border-radius: 10px; }
+        .real-site-box { border: 2px solid var(--neon-purple); padding: 10px; background: rgba(189, 0, 255, 0.05); border-radius: 10px; }
+        .comparison-arrow { font-size: 2rem; color: white; display: flex; align-items: center; justify-content: center; }
+        
+        /* Effet de zoom interactif sur les images */
+        .img-zoom { transition: transform 0.3s; width: 100%; border-radius: 5px; display: block; }
+        .img-zoom:hover { transform: scale(1.5); z-index: 100; position: relative; border: 1px solid white; box-shadow: 0 0 20px black; }
+        
+        /* Flexbox pour aligner parfaitement le contenu des cartes */
+        .card.source-card { height: 100%; display: flex; flex-direction: column; justify-content: flex-start; }
+
+        /* Boutons de téléchargement/visite du site */
+        .btn-link {
+            display: inline-block; margin: 15px 10px; padding: 12px 35px;
+            border: 2px solid var(--neon-cyan); color: var(--neon-cyan);
+            text-decoration: none; font-family: var(--font-head); font-weight: 700;
+            font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;
+            transition: 0.3s ease; background: rgba(0, 243, 255, 0.05); border-radius: 4px; position: relative; z-index: 10;
+        }
+        .btn-link:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 25px var(--neon-cyan); transform: translateY(-3px); }
+        .btn-link i { margin-right: 10px; }
+
+        /* --- CORRECTION DU MENU DÉROULANT (DROPDOWN) --- */
+        /* Zone cliquable principale (un peu de padding pour aider à viser) */
+        .nav-stages-dropdown { position: relative; margin-bottom: 20px; cursor: pointer; padding: 10px; }
+        .nav-stages-icon { color: white; font-size: 1.4rem; transition: 0.3s; }
+        .nav-stages-dropdown:hover .nav-stages-icon { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+        
+        /* La boîte du menu (cachée de base, placée un peu plus près) */
+        .dropdown-content {
+            display: none; position: absolute; left: 45px; top: -10px;
+            background: rgba(10, 10, 15, 0.95); border: 1px solid var(--neon-cyan);
+            padding: 15px; border-radius: 8px; flex-direction: column; gap: 15px; min-width: 180px; box-shadow: 0 0 15px rgba(0,243,255,0.2);
+        }
+
+        /* Le fameux pont invisible pour éviter que le menu se ferme en route ! */
+        .dropdown-content::after {
+            content: ''; position: absolute; top: 0; left: -30px; width: 30px; height: 100%;
+        }
+
+        /* Affichage de la boîte au survol */
+        .nav-stages-dropdown:hover .dropdown-content { display: flex; z-index: 200; }
+        /* Style des liens à l'intérieur */
+        .dropdown-content a { color: #ddd; font-size: 0.9rem; text-align: left; text-decoration: none; font-family: var(--font-head); }
+        .dropdown-content a:hover { color: var(--neon-cyan); transform: translateX(5px); }
+    </style>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+    <div class="scanlines"></div>
+
+    <nav class="side-nav">
+        <a href="index.html" class="nav-home-btn" title="Retour Accueil"><i class="fas fa-home"></i></a>
+        
+        <div class="nav-stages-dropdown" title="Mes Stages">
+            <i class="fas fa-briefcase nav-stages-icon"></i>
+            <div class="dropdown-content">
+                <a href="stages.html"><i class="fas fa-truck-moving"></i> Stage 1ère Année</a>
+                <a href="stage2.html"><i class="fas fa-school"></i> Stage 2ème Année</a>
+            </div>
+        </div>
+
+        <div class="nav-separator"></div>
+        
+        <ul>
+            <li><a href="#cover" class="active" data-text="00. Cover">00</a></li>
+            <li><a href="#contexte" data-text="01. Contexte">01</a></li>
+            <li><a href="#recherche" data-text="02. Recherche">02</a></li>
+            <li><a href="#entreprise" data-text="03. Entreprise">03</a></li>
+            <li><a href="#environnement" data-text="04. Environnement">04</a></li>
+            <li><a href="#stack" data-text="05. Stack">05</a></li>
+            <li><a href="#ressources" data-text="06. Ressources">06</a></li>
+            <li><a href="#fonctionnalites" data-text="07. Fonctionnalités">07</a></li>
+            <li><a href="#bilan" data-text="08. Bilan">08</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        
+        <section id="cover" class="section full-screen">
+            <div class="cover-content reveal">
+                <p class="subtitle-top">RAPPORT DE STAGE • BTS SIO 2ème ANNÉE</p>
+                <h1 class="mega-title">LYCÉE <span class="hollow">LA TOURNELLE</span></h1>
+                <div class="separator-line"></div>
+                
+                <div>
+                    <a href="./doc/rapport MINI STAGE.pdf" target="_blank" class="btn-link">
+                        <i class="fas fa-file-pdf"></i> Voir le Rapport
+                    </a>
+                    <a href="https://ministage.gt.tc/pages/connexion/index.php" target="_blank" class="btn-link" style="border-color: var(--neon-purple); color: var(--neon-purple);">
+                        <i class="fas fa-globe"></i> Visiter le site
+                    </a>
+                </div>
+
+                <div class="cover-footer" style="margin-top: 30px;">
+                    <span>DÉVELOPPEMENT WEB FULL STACK</span>
+                    <span>2025 - 2026</span>
+                    <span><i class="fas fa-laptop-code"></i> GESTION MINI-STAGES</span>
+                </div>
+                <a href="#contexte" class="scroll-down"><i class="fas fa-chevron-down"></i></a>
+            </div>
+        </section>
+
+        <section id="contexte" class="section">
+            <div class="glass-container reveal">
+                <span class="jap-deco">使命</span>
+                <h2 class="section-title-small">CONTEXTE DE LA MISSION</h2>
+                <div class="split-layout">
+                    <div class="text-col">
+                        <p class="text-justified" style="color: #ddd; font-size: 1.1rem;">
+                            Pour ce deuxième stage orienté développement Full Stack, j'ai répondu à un besoin interne critique du <strong>Lycée La Tournelle</strong>.
+                        </p>
+                        <p class="text-justified" style="color: #ddd; font-size: 1.1rem; margin-top: 20px;">
+                            <strong style="color:var(--neon-cyan)">L'objectif :</strong> Développer de A à Z une plateforme web de gestion de mini-stages. Avant cela, l'administration gérait les inscriptions des collégiens de manière fastidieuse (papiers, appels). Mon rôle a été de concevoir un système automatisé pour créer des sessions, gérer les capacités d'accueil et permettre aux collégiens de s'inscrire en toute autonomie.
+                        </p>
+                    </div>
+                    <div class="img-col">
+                        <img src="./img/lycee la tournelle.jpg" alt="Code Backend" style="border-radius:10px; opacity:0.8;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="recherche" class="section">
+            <h2 class="section-title">02. RECHERCHE DU STAGE <span class="japanese">探求</span></h2>
+            <div class="glass-container reveal">
+                <div class="split-layout">
+                    <div class="text-col">
+                        <h3 class="highlight-title">BESOIN EN INTERNE</h3>
+                        <p class="text-justified" style="color: #ddd; font-size: 1.1rem;">
+                            Étant déjà étudiant au sein du lycée, j'ai identifié un vrai besoin de digitalisation en discutant avec l'équipe administrative et pédagogique.
+                        </p>
+                        <p class="text-justified" style="color: #ddd; font-size: 1.1rem; margin-top: 20px;">
+                            J'ai donc proposé mes services pour concevoir cet outil. Cela m'a permis d'éviter une longue recherche externe tout en m'assurant un projet formateur, complexe, et immédiatement utile à mon propre établissement.
+                        </p>
+                    </div>
+                    <div class="img-col">
+                        <img src="https://images.unsplash.com/photo-1774847895606-eee7989fb36c?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwxNHx8fGVufDB8fHx8fA%3D%3D" alt="Lycée" style="border-radius:10px; border: 1px solid var(--neon-purple);">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="entreprise" class="section">
+            <h2 class="section-title">03. L'ENTREPRISE <span class="japanese">学校</span></h2>
+            <div class="split-layout">
+                <div class="text-col reveal">
+                    <h3 class="highlight-title">LYCÉE LA TOURNELLE</h3>
+                    <p style="color: #ccc; margin-bottom: 20px;">
+                        Établissement d'enseignement secondaire et supérieur (BTS SIO notamment). L'administration gère chaque année des centaines de futurs élèves qui viennent découvrir les filières via les "mini-stages".
+                    </p>
+                    <ul style="list-style: none; color: var(--text-white); margin-bottom: 30px; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+                        <li style="margin-bottom: 15px;"><i class="fas fa-map-marker-alt" style="color:var(--neon-cyan); width: 30px;"></i> <strong>Type :</strong> Établissement Scolaire Public</li>
+                        <li style="margin-bottom: 15px;"><i class="fas fa-users" style="color:var(--neon-cyan); width: 30px;"></i> <strong>Cible du projet :</strong> Administration et collégiens externes</li>
+                    </ul>
+                </div>
+                <div class="img-col reveal">
+                    <div class="img-frame" style="border: 1px solid var(--neon-purple); padding: 5px;">
+                        <img src="img/lycee la tournelle 2.jpg" alt="Logo Lycée" class="img-zoom" onerror="this.src='https://placehold.co/600x400?text=Photo+du+Lyc%C3%A9e'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="environnement" class="section">
+            <h2 class="section-title">04. ENVIRONNEMENT DE TRAVAIL <span class="japanese">環境</span></h2>
+            
+            <div class="rhythm-box reveal" style="margin-bottom: 60px;">
+                <h3 style="color: white; font-family: var(--font-head); font-size: 1.8rem; margin-bottom: 20px;">
+                    <i class="fas fa-building"></i> SUR SITE
+                </h3>
+                <p style="color: #ddd; font-size: 1.1rem;">
+                    J'ai travaillé directement au sein des locaux du lycée, ce qui m'a permis d'être en contact constant avec les futurs utilisateurs de mon application (les professeurs et l'administration) pour des retours immédiats sur le développement.
+                </p>
+            </div>
+
+            <h3 class="highlight-title reveal delay-1">MATÉRIEL UTILISÉ (HARDWARE)</h3>
+            <div class="grid-3 reveal delay-1">
+                <div class="card source-card">
+                    <div class="icon-box"><i class="fas fa-laptop-code" style="font-size: 3rem; color: white;"></i></div>
+                    <h3>Station de Travail</h3>
+                    <p>Ordinateur performant pour faire tourner des serveurs locaux sans ralentissement.</p>
+                </div>
+                <div class="card source-card">
+                    <div class="icon-box"><i class="fas fa-server" style="font-size: 3rem; color: white;"></i></div>
+                    <h3>Serveur Local</h3>
+                    <p>Simulation du serveur du lycée pour tester la base de données et les requêtes PHP en toute sécurité.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="stack" class="section">
+            <h2 class="section-title">05. STACK & OUTILS <span class="japanese">技術</span></h2>
+            
+            <h3 class="highlight-title reveal">LANGAGES UTILISÉS</h3>
+            <div class="grid-3 reveal" style="margin-bottom: 50px;">
+                <div class="card source-card">
+                    <div class="icon-box"><i class="devicon-php-plain colored" style="font-size: 3rem;"></i></div>
+                    <h3>PHP</h3>
+                    <p>Développement de toute la logique métier, gestion des sessions et sécurisation des routes.</p>
+                </div>
+                <div class="card source-card">
+                    <div class="icon-box"><i class="devicon-mysql-plain colored" style="font-size: 3rem;"></i></div>
+                    <h3>MySQL</h3>
+                    <p>Conception et gestion de la base de données (tables des mini-stages, inscrits, admins).</p>
+                </div>
+                <div class="card source-card">
+                    <div class="icon-box"><i class="devicon-javascript-plain colored" style="font-size: 3rem;"></i></div>
+                    <h3>JavaScript</h3>
+                    <p>Rendre l'interface dynamique côté client (vérification des formulaires, modales).</p>
+                </div>
+                <div class="card source-card">
+                    <div class="icon-box"><i class="devicon-html5-plain colored" style="font-size: 3rem;"></i></div>
+                    <h3>HTML5</h3>
+                    <p>Structure des pages du panel d'administration et de l'espace d'inscription.</p>
+                </div>
+                <div class="card source-card">
+                    <div class="icon-box"><i class="devicon-css3-plain colored" style="font-size: 3rem;"></i></div>
+                    <h3>CSS3</h3>
+                    <p>Stylisation de l'interface en respectant les codes couleurs de l'établissement.</p>
+                </div>
+            </div>
+
+            <h3 class="highlight-title reveal">LOGICIELS & OUTILS</h3>
+            <div class="grid-3 reveal">
+                <div class="card source-card">
+                    <div class="icon-box"><i class="devicon-vscode-plain colored" style="font-size: 3rem;"></i></div>
+                    <h3>VS Code</h3>
+                    <p>Mon éditeur de code principal pour écrire tout le projet.</p>
+                </div>
+                <div class="card source-card">
+                    <div class="icon-box"><i class="fas fa-database" style="font-size: 3rem; color: #f29111;"></i></div>
+                    <h3>XAMPP / WAMP</h3>
+                    <p>Environnement de développement local pour Apache et MySQL.</p>
+                </div>
+                <div class="card source-card">
+                    <div class="icon-box"><i class="devicon-github-original colored" style="font-size: 3rem;"></i></div>
+                    <h3>Git</h3>
+                    <p>Versionnage du code pour garder un historique propre des fonctionnalités ajoutées.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="ressources" class="section">
+            <h2 class="section-title">06. INVENTAIRE DES RESSOURCES <span class="japanese">資源</span></h2>
+            <div class="reveal">
+                <p style="color:#ccc; margin-bottom: 20px;">Avant de coder, j'ai dû rassembler et analyser divers éléments :</p>
+                <div class="grid-3">
+                    <div class="card source-card">
+                        <div class="icon-box"><i class="fas fa-file-contract" style="font-size: 3rem; color: #facc15;"></i></div>
+                        <h3>Règles Métier</h3>
+                        <p>Compréhension du fonctionnement des mini-stages : quotas de places, dates limites, informations obligatoires pour l'inscription.</p>
+                    </div>
+                    <div class="card source-card">
+                        <div class="icon-box"><i class="fas fa-paint-brush" style="font-size: 3rem; color: #facc15;"></i></div>
+                        <h3>Charte Visuelle</h3>
+                        <p>Récupération des logos et des couleurs officielles du Lycée La Tournelle.</p>
+                    </div>
+                    <div class="card source-card">
+                        <div class="icon-box"><i class="fas fa-shield-alt" style="font-size: 3rem; color: #facc15;"></i></div>
+                        <h3>Normes RGPD</h3>
+                        <p>Prise en compte des règles de sécurité concernant les données personnelles des collégiens mineurs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fonctionnalites" class="section">
+            <h2 class="section-title">07. FONCTIONNALITÉS CLÉS <span class="japanese">機能</span></h2>
+            
+            <div class="split-layout reveal" style="margin-bottom: 50px;">
+                <div class="text-col">
+                    <h3 class="highlight-title">1. PANEL D'ADMINISTRATION</h3>
+                    <p style="color:#ddd; margin-bottom: 20px;">
+                        Création d'un espace sécurisé par mot de passe (haché) permettant au personnel de créer, modifier ou supprimer des sessions de mini-stages.
+                    </p>
+                </div>
+                <div class="img-col">
+                    <img src="./img/page admin.png" alt="Capture Admin" class="img-zoom" style="border:2px solid #333;" onerror="this.src='https://placehold.co/600x400?text=Ajouter+Capture+Interface+Admin'">
+                </div>
+            </div>
+
+            <div class="split-layout reveal" style="margin-bottom: 50px;">
+                <div class="img-col" style="order: 1;">
+                    <img src="./img/page reservation.png" alt="Interface Inscription" class="img-zoom" style="border:2px solid #333;" onerror="this.src='https://placehold.co/600x400?text=Ajouter+Capture+Interface+Inscription'">
+                </div>
+                <div class="text-col" style="order: 2;">
+                    <h3 class="highlight-title">2. INSCRIPTION DYNAMIQUE</h3>
+                    <p style="color:#ddd; margin-bottom: 20px;">
+                        Les collégiens voient en temps réel le nombre de places restantes. Si le stage est complet, l'inscription se bloque automatiquement (gestion des requêtes SQL de comptage).
+                    </p>
+                </div>
+            </div>
+
+            <div class="terminal-wrapper reveal delay-1">
+                <div class="terminal-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span style="margin-left: 10px;">Page création mini stage</span>
+                </div>
+                <div class="terminal-body" style="padding:0;">
+                    <img src="./img/creation mini stage.png" alt="Code PHP" style="width:100%; display:block;" onerror="this.src='https://placehold.co/800x300?text=Ajouter+Capture+du+Code+PHP'">
+                </div>
+            </div>
+        </section>
+
+        <section id="bilan" class="section">
+            <h2 class="section-title">08. BILAN DU STAGE <span class="japanese">結論</span></h2>
+            
+            <div class="bilan-grid reveal">
+                <div class="bilan-card positive">
+                    <div class="bilan-header">
+                        <i class="fas fa-plus-circle"></i>
+                        <h3>COMPÉTENCES ACQUISES</h3>
+                    </div>
+                    <ul>
+                        <li><strong>Architecture :</strong> Structuration MVC et création complète d'une base de données relationnelle.</li>
+                        <li><strong>Sécurité :</strong> Protection contre les failles (injections SQL, XSS, requêtes préparées).</li>
+                        <li><strong>Utilité :</strong> Créer un outil qui répond à un vrai besoin métier et qui fera gagner un temps précieux.</li>
+                    </ul>
+                </div>
+                <div class="bilan-card negative">
+                    <div class="bilan-header">
+                        <i class="fas fa-minus-circle"></i>
+                        <h3>DIFFICULTÉS RENCONTRÉES</h3>
+                    </div>
+                    <ul>
+                        <li><strong>Logique complexe :</strong> Gérer les conflits si deux élèves s'inscrivent à la toute dernière place exactement en même temps.</li>
+                        <li><strong>Design :</strong> Faire une interface claire pour des utilisateurs de tous niveaux (collégiens et administration).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="personal-conclusion-block reveal delay-1">
+                <div class="pc-header">
+                    <img src="img/profil.png" alt="Pierre" class="pc-avatar" onerror="this.src='https://placehold.co/100'">
+                    <div class="pc-meta">
+                        <h3>CONCLUSION GÉNÉRALE</h3>
+                        <span>Pierre Macuh • BTS SIO</span>
+                    </div>
+                </div>
+                <div class="pc-body">
+                    <p>
+                        "Ce projet m'a permis de passer à la vitesse supérieure en développement Back-end. Gérer des données réelles, sécuriser des accès, et surtout faciliter concrètement le travail de l'administration de mon propre lycée a été une expérience technique et humaine très gratifiante !"
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="js/veille.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+/* Déclaration des variables de couleurs et de polices pour tout le site */
+:root {
+    --bg-dark: #0a0a0a; /* Noir très profond et élégant */
+    --accent-red: #d90429; /* Rouge cramoisi dynamique (thème Japon) */
+    --text-light: #edf2f4; /* Blanc légèrement grisé pour ne pas fatiguer les yeux */
+    --font-main: 'Poppins', sans-serif; /* Police de lecture ronde et propre */
+    --font-jp: 'Noto Sans JP', sans-serif; /* Police pour les titres et l'ambiance */
+}
+
+/* Réinitialisation des marges par défaut des navigateurs */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+/* Style général du corps de la page */
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-main);
+    overflow-x: hidden; /* Empêche le défilement horizontal */
+}
+
+/* --- FOND D'ÉCRAN KANJI --- */
+/* Crée un dégradé très sombre en arrière-plan */
+.japanese-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at top right, #1a1a1a, var(--bg-dark));
+    z-index: -2; 
+}
+
+/* Style des gros symboles japonais en fond */
+.bg-kanji {
+    position: absolute;
+    font-family: var(--font-jp);
+    font-size: 20rem;
+    color: rgba(255, 255, 255, 0.02); /* Presque invisible, juste pour la texture */
+    writing-mode: vertical-rl; /* Écriture de haut en bas */
+    pointer-events: none; /* Empêche de cliquer dessus par erreur */
+}
+/* Positionnement des deux mots japonais */
+.k1 { top: 5%; left: 10%; }
+.k2 { bottom: -5%; right: 5%; font-size: 25rem; color: rgba(217, 4, 41, 0.03); } 
+
+
+/* --- NAVIGATION --- */
+/* Barre de menu fixée en haut avec un effet de verre flouté */
+.pro-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 5%; background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(10px); 
+    border-bottom: 1px solid rgba(217, 4, 41, 0.2); /* Ligne rouge subtile en bas */
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+}
+
+/* Logo stylisé en haut à gauche */
+.logo { font-family: var(--font-jp); font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; }
+.accent-red { color: var(--accent-red); }
+
+/* Liens du menu */
+.nav-links { list-style: none; display: flex; gap: 30px; }
+.nav-links a {
+    text-decoration: none; color: #a0a0a0; font-size: 0.9rem; font-weight: 500;
+    transition: 0.3s; padding-bottom: 5px; border-bottom: 2px solid transparent;
+}
+/* Soulignement rouge quand on survole un lien */
+.nav-links a:hover, .nav-links a.active { 
+    color: var(--text-light); 
+    border-bottom-color: var(--accent-red); 
+}
+
+
+/* --- SECTION CENTRALE (HERO) --- */
+/* Centre le contenu parfaitement au milieu de l'écran */
+.hero-section {
+    height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 0 20px;
+}
+
+/* Conteneur du texte avec une animation d'apparition douce */
+.hero-content {
+    text-align: center; max-width: 800px;
+    animation: fadeInUp 1.5s ease-out forwards; 
+}
+
+/* Petit texte au-dessus du titre */
+.subtitle { 
+    color: var(--accent-red); letter-spacing: 3px; font-size: 1rem; 
+    margin-bottom: 15px; font-weight: 600;
+}
+
+/* Titre principal animé par JS */
+#typewriter {
+    font-family: var(--font-jp); font-size: 4rem; font-weight: 700;
+    margin-bottom: 20px; min-height: 80px; letter-spacing: 2px;
+}
+/* Le curseur clignotant à la fin du texte */
+#typewriter::after { 
+    content: '|'; color: var(--accent-red); 
+    animation: blink 1s infinite; 
+}
+
+/* Texte de présentation */
+.description { 
+    color: #b0b0b0; font-size: 1.1rem; line-height: 1.6; margin-bottom: 40px; 
+}
+
+
+/* --- BADGES DE COMPÉTENCES --- */
+/* Zone contenant les pilules de compétences */
+.skills-showcase {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-bottom: 50px;
+}
+
+/* Style de chaque compétence (bouton arrondi avec icône) */
+.skill-badge {
+    background: rgba(255,255,255,0.03); 
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 10px 25px; border-radius: 30px; font-size: 0.95rem;
+    display: flex; align-items: center; gap: 10px; font-weight: 500;
+    /* Animation de lévitation en continue */
+    animation: float 3s ease-in-out infinite alternate;
+    animation-delay: var(--delay); /* Décalage récupéré depuis le HTML */
+    transition: all 0.3s ease; cursor: default;
+}
+/* Effet quand la souris passe sur une compétence */
+.skill-badge:hover { 
+    border-color: var(--accent-red); 
+    background: rgba(217, 4, 41, 0.1); 
+    transform: scale(1.05) translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(217, 4, 41, 0.2);
+}
+
+
+/* --- BOUTONS D'ACTION --- */
+.cta-group { display: flex; justify-content: center; gap: 20px; }
+
+/* Style commun aux deux boutons */
+.btn-primary, .btn-secondary {
+    padding: 12px 35px; text-decoration: none; font-weight: 600;
+    letter-spacing: 1px; transition: 0.3s; border-radius: 4px; font-family: var(--font-jp);
+}
+
+/* Bouton rouge principal */
+.btn-primary { 
+    background: var(--accent-red); color: white; border: 1px solid var(--accent-red); 
+}
+.btn-primary:hover { 
+    background: transparent; color: var(--accent-red); 
+}
+
+/* Bouton secondaire transparent */
+.btn-secondary { 
+    background: transparent; color: var(--text-light); border: 1px solid rgba(255,255,255,0.3); 
+}
+.btn-secondary:hover { 
+    border-color: var(--text-light); background: rgba(255,255,255,0.05);
+}
+
+
+/* --- ANIMATIONS CLÉS (KEYFRAMES) --- */
+/* Clignotement du curseur */
+@keyframes blink { 
+    0%, 100% { opacity: 1; } 
+    50% { opacity: 0; } 
+}
+/* Apparition du contenu vers le haut */
+@keyframes fadeInUp { 
+    from { opacity: 0; transform: translateY(30px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
+/* Effet de lévitation des compétences */
+@keyframes float { 
+    from { transform: translateY(0); } 
+    to { transform: translateY(-8px); } 
+}
+
+/* Adaptation pour les téléphones */
+@media (max-width: 768px) {
+    #typewriter { font-size: 2.5rem; }
+    .nav-links { display: none; /* À remplacer par un menu burger plus tard */ }
+    .cta-group { flex-direction: column; }
+}

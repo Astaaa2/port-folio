@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pierre Macuh | Épreuve E5 & Compétences</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/competences.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="japanese-bg">
+        <span class="bg-kanji">技能</span> 
+    </div>
+
+    <nav class="neon-nav">
+        <div class="logo">PIERRE <span class="neon-text">MACUH</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">ACCUEIL</a></li>
+            <li><a href="presentation.html">PRÉSENTATION</a></li>
+            <li><a href="stages.html">STAGES</a></li>
+            <li><a href="certifications.html">CERTIFICATIONS</a></li>
+            <li><a href="projets.html">PROJETS</a></li>
+            <li><a href="competences.html" class="active">TABLEAU COMPÉTENCES</a></li>
+            <li><a href="veille.html">VEILLE</a></li>
+        </ul>
+    </nav>
+
+    <main class="skills-container">
+        
+        <h1 class="page-title">TABLEAU DE <span class="accent-red">SYNTHÈSE</span></h1>
+
+        <div class="e5-layout">
+            
+            <div class="info-card reveal">
+                <div class="card-header">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h2>L'ÉPREUVE E5</h2>
+                </div>
+                <div class="card-content">
+                    <p>
+                        L'épreuve <strong>E5</strong> sert à valider mes compétences techniques acquises durant mon BTS SIO.
+                    </p>
+                    <p>
+                        Ce <strong>tableau de synthèse</strong> résume simplement tous mes projets et missions (réalisés en cours ou en stage) pour prouver au jury que je maîtrise le référentiel officiel.
+                    </p>
+                </div>
+            </div>
+
+            <div class="download-card reveal delay-1">
+                <div class="card-header">
+                    <i class="fas fa-file-pdf"></i>
+                    <h2>MON TABLEAU</h2>
+                </div>
+                <div class="card-content center">
+                    <p>Cliquez ci-dessous pour ouvrir mon tableau de compétences au format PDF.</p>
+                    
+                    <a href="doc/table.pdf" target="_blank" class="main-download-btn">
+                        <span class="btn-icon"><i class="fas fa-download"></i></span>
+                        <span class="btn-text">TÉLÉCHARGER LE PDF</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll('.reveal');
+            setTimeout(() => {
+                reveals.forEach(el => el.classList.add('active'));
+            }, 100);
+        });
+    </script>
+</body>
+</html>

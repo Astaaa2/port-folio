@@ -1,0 +1,117 @@
+/* =========================================
+   RESET GLOBAL
+   On réinitialise les marges pour éviter les espaces indésirables.
+   ========================================= */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; /* Permet de calculer les bordures dans la taille des éléments */
+}
+
+/* Force la barre de défilement verticale pour éviter les décalages de pages */
+html {
+    overflow-y: scroll; 
+}
+
+/* --- NAVIGATION COMMUNE (THÈME ROUGE NÉON) --- 
+   Ce code gère le menu pour toutes les pages de ton site */
+.neon-nav {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 20px 5%; 
+    background: rgba(10, 10, 10, 0.85); /* Fond sombre transparent */
+    backdrop-filter: blur(10px); /* Effet verre flouté */
+    border-bottom: 1px solid rgba(217, 4, 41, 0.2); /* Ligne rouge discrète en bas */
+    position: fixed; 
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    z-index: 1000; /* Toujours au premier plan */
+}
+
+/* Style du logo texte à gauche */
+.neon-nav .logo { 
+    font-family: 'Noto Sans JP', sans-serif; 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+    letter-spacing: 2px; 
+    color: #edf2f4;
+}
+
+/* L'effet néon rouge sur ton nom de famille */
+.neon-text-red { 
+    color: #d90429; 
+    text-shadow: 0 0 5px rgba(217, 4, 41, 0.8), 0 0 15px rgba(217, 4, 41, 0.5); 
+}
+
+/* Disposition des liens du menu */
+.nav-links { 
+    list-style: none; 
+    display: flex; 
+    gap: 30px; 
+}
+
+/* Style des liens normaux (gris) */
+.nav-links a { 
+    text-decoration: none; 
+    color: #a0a0a0; 
+    font-size: 0.9rem; 
+    font-weight: 500; 
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease; 
+    padding-bottom: 5px;
+}
+
+/* Style quand on passe la souris OU quand on est sur la page active */
+.nav-links a:hover, 
+.nav-links a.active { 
+    color: #edf2f4; 
+    border-bottom: 2px solid #d90429; /* Trait rouge en dessous */
+    text-shadow: 0 0 8px rgba(217, 4, 41, 0.6); /* Lueur rouge sur le texte */
+}
+
+/* =========================================
+   GESTION DU SOUS-MENU (DROPDOWN STAGES)
+   ========================================= */
+
+/* Le parent du menu déroulant doit être en position relative */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Le contenu caché du menu déroulant */
+.dropdown-content {
+    display: none; /* Rendu invisible par défaut */
+    position: absolute;
+    background: rgba(5, 5, 5, 0.95);
+    min-width: 220px;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+    border: 1px solid #00f3ff;
+    z-index: 1000;
+    top: 100%; /* S'affiche juste sous le bouton parent */
+    left: 0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* Liens à l'intérieur du sous-menu */
+.dropdown-content a {
+    padding: 15px;
+    display: block; /* Chaque lien prend toute la ligne */
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.3s ease;
+}
+
+/* Animation au survol d'un élément du sous-menu */
+.dropdown-content a:hover {
+    background: rgba(0, 243, 255, 0.1);
+    padding-left: 20px; /* Petit décalage vers la droite pour le style */
+    color: #00f3ff;
+}
+
+/* Fait apparaitre le menu quand on survole le parent */
+.dropdown:hover .dropdown-content {
+    display: block; 
+}

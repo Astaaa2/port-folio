@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pierre Macuh | Projets</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/projets.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="japanese-bg">
+        <span class="bg-kanji">作品</span> 
+    </div>
+
+    <nav class="neon-nav">
+        <div class="logo">PIERRE <span class="neon-text">MACUH</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">ACCUEIL</a></li>
+            <li><a href="presentation.html">PRÉSENTATION</a></li>
+            <li><a href="stages.html">STAGES</a></li>
+            <li><a href="certifications.html">CERTIFICATIONS</a></li>
+            <li><a href="projets.html" class="active">PROJETS</a></li>
+            <li><a href="competences.html">TABLEAU COMPÉTENCES</a></li>
+            <li><a href="veille.html">VEILLE</a></li>
+        </ul>
+    </nav>
+
+    <main class="showroom-container">
+        
+        <h1 class="page-title">MES <span class="accent-red">PROJETS</span></h1>
+
+        <div class="category-tabs">
+            <button class="tab-btn active" onclick="switchTab('dev')">
+                <i class="fas fa-laptop-code"></i> PÔLE DÉVELOPPEMENT
+            </button>
+            <button class="tab-btn" onclick="switchTab('reseaux')">
+                <i class="fas fa-server"></i> PÔLE RÉSEAUX
+            </button>
+        </div>
+
+        <div id="dev" class="project-grid active">
+
+            <div class="project-card reveal">
+                <div class="img-frame"><img src="img/disney.jpg" alt="Clone Disney+" onerror="this.src='https://placehold.co/600x400/1a1a1a/d90429?text=Disney%2B'"></div>
+                <div class="project-info">
+                    <h3>CLONE DISNEY+</h3>
+                    <p>Reproduction de l'interface de la célèbre plateforme de streaming Disney+.</p>
+                    <div class="specs">
+                        <span class="tech-tag"><i class="fab fa-html5"></i> HTML/CSS</span> 
+                        <span class="tech-tag"><i class="fab fa-js"></i> JS</span>
+                        <span class="tech-tag"><i class="fab fa-github"></i> GitHub</span>
+                        <span class="tech-tag"><i class="fas fa-cloud-upload-alt"></i> Netlify</span>
+                    </div>
+                    <a href="https://lucent-choux-d249ef.netlify.app" target="_blank" class="btn-launch">DÉMO &rarr;</a>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-1">
+                <div class="img-frame"><img src="img/meteo.jpg" alt="Météo"></div>
+                <div class="project-info">
+                    <h3>APPLICATION MÉTÉO LIVE</h3>
+                    <p>Tableau de bord climatique connecté en temps réel via l'API OpenWeatherMap.</p>
+                    <div class="specs">
+                        <span class="tech-tag"><i class="fab fa-html5"></i> HTML/CSS</span>
+                        <span class="tech-tag"><i class="fab fa-js"></i> JS</span> 
+                        <span class="tech-tag"><i class="fas fa-cloud-sun"></i> OpenWeatherMap</span> 
+                        <span class="tech-tag"><i class="fab fa-github"></i> GitHub</span>
+                    </div>
+                    <a href="https://unique-brioche-b7ad86.netlify.app" target="_blank" class="btn-launch">DÉMO &rarr;</a>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-2">
+                <div class="img-frame"><img src="img/LogoJO.png" alt="JO 2028"></div>
+                <div class="project-info">
+                    <h3>PLATEFORME JO 2028</h3>
+                    <p>Site web de consultation des sports et résultats des JO avec administration.</p>
+                    <div class="specs">
+                        <span class="tech-tag"><i class="fab fa-html5"></i> HTML/CSS</span>
+                        <span class="tech-tag"><i class="fab fa-php"></i> PHP</span> 
+                        <span class="tech-tag"><i class="fas fa-database"></i> MySQL</span> 
+                        <span class="tech-tag"><i class="fab fa-github"></i> GitHub</span>
+                        <span class="tech-tag"><i class="fas fa-server"></i> InfinityFree</span>
+                    </div>
+                    <a href="https://macuh-pierre-app-jo2028.free.nf/pages/admin/admin-users/manage-users.php" target="_blank" class="btn-launch">ADMIN &rarr;</a>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-3">
+                <div class="img-frame"><img src="img/cartegrise.webp" alt="Carte Grise"></div>
+                <div class="project-info">
+                    <h3>GESTION CARTES GRISES</h3>
+                    <p>Logiciel pour la gestion et la modification des données de véhicules.</p>
+                    <div class="specs">
+                        <span class="tech-tag"><i class="fab fa-java"></i> Java</span> 
+                        <span class="tech-tag"><i class="fas fa-database"></i> SQL</span> 
+                        <span class="tech-tag"><i class="fas fa-cogs"></i> CRUD</span>
+                    </div>
+                    <span class="btn-launch disabled">PROJET LOCAL</span>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <div class="img-frame"><img src="./img/portefolio.png" alt="Portfolio"></div>
+                <div class="project-info">
+                    <h3>MON PORTFOLIO</h3>
+                    <p>Conception et développement de ce site vitrine personnel.</p>
+                    <div class="specs">
+                        <span class="tech-tag"><i class="fab fa-html5"></i> HTML/CSS</span> 
+                        <span class="tech-tag"><i class="fab fa-js"></i> JS</span>
+                        <span class="tech-tag"><i class="fab fa-github"></i> GitHub</span>
+                        <span class="tech-tag"><i class="fas fa-cloud-upload-alt"></i> Netlify</span>
+                    </div>
+                    <a href="index.html" class="btn-launch">ACCUEIL &rarr;</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="reseaux" class="project-grid">
+
+            <div class="project-card reveal">
+                <div class="img-frame bg-white"><img src="./img/tracer.png" alt="Packet Tracer" style="object-fit: contain;"></div>
+                <div class="project-info">
+                    <h3>SIMULATION PACKET TRACER</h3>
+                    <p>Simulation complète d'une infrastructure réseau (configuration de routeurs, switchs et VLANs).</p>
+                    <div class="specs">
+                        <span class="tech-tag"><i class="fas fa-network-wired"></i> Cisco</span> 
+                        <span class="tech-tag"><i class="fas fa-project-diagram"></i> Infra Réseau</span>
+                    </div>
+                    <span class="btn-launch disabled">MAQUETTE</span>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-1">
+                <div class="img-frame split-img">
+                    <img src="./img/filus2 (1).png" alt="Filius 1">
+                    <img src="./img/filus2 (2).png" alt="Filius 2">
+                </div>
+                <div class="project-info">
+                    <h3>RÉSEAU AVEC FILIUS</h3>
+                    <p>Simulation d'une infrastructure de réseau local (LAN) pour comprendre le cheminement des données et le routage IP.</p>
+                    <div class="specs">
+                        <span class="tech-tag"><i class="fas fa-server"></i> Filius</span> 
+                        <span class="tech-tag"><i class="fas fa-route"></i> Infra Réseau</span>
+                    </div>
+                    <span class="btn-launch disabled">MAQUETTE</span>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-2">
+                <div class="img-frame bg-white"><img src="img/glpi.jpg" alt="GLPI" onerror="this.src='https://placehold.co/600x400/ffffff/d90429?text=GLPI'"></div>
+                <div class="project-info">
+                    <h3>GESTION DE PARC AVEC GLPI</h3>
+                    <p>Déploiement d'une solution GLPI pour gérer l'inventaire du matériel informatique et le système de tickets (Helpdesk / assistance utilisateur).</p>
+                    <div class="specs">
+                        <span class="tech-tag"><i class="fas fa-ticket-alt"></i> Ticketing</span> 
+                        <span class="tech-tag"><i class="fas fa-boxes"></i> Inventaire</span>
+                        <span class="tech-tag"><i class="fas fa-headset"></i> Helpdesk</span>
+                    </div>
+                    <span class="btn-launch disabled">ENVIRONNEMENT LOCAL</span>
+                </div>
+            </div>
+
+            <div class="project-card reveal delay-3">
+                <div class="img-frame bg-white"><img src="./img/logoVM.jpg" alt="VirtualBox" style="object-fit: contain;"></div>
+                <div class="project-info">
+                    <h3>MACHINES VIRTUELLES</h3>
+                    <p>Administration d'environnements virtualisés et gestion des cartes réseau.</p>
+                    <div class="specs">
+                        <span class="tech-tag"><i class="fas fa-desktop"></i> VirtualBox</span> 
+                        <span class="tech-tag"><i class="fab fa-linux"></i> Linux / Win</span>
+                    </div>
+                    <span class="btn-launch disabled">ENVIRONNEMENT LOCAL</span>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+
+            const grids = document.querySelectorAll('.project-grid');
+            grids.forEach(grid => {
+                grid.style.opacity = '0';
+                setTimeout(() => {
+                    grid.classList.remove('active');
+                    if(grid.id === tabId) {
+                        grid.classList.add('active');
+                        setTimeout(() => grid.style.opacity = '1', 50);
+                    }
+                }, 300);
+            });
+        }
+    </script>
+</body>
+</html>Rédaction d'un cahier des charges Du 04/11/25 au 08/01/2025
